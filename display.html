@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>JS Display & Dialog Methods Practice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 2rem auto; line-height: 1.5; }
+    button { margin: 0.35rem 0.35rem 0.35rem 0; padding: 0.5rem 0.9rem; cursor: pointer; }
+    #output-box { margin-top: 1rem; padding: 1rem; border: 1px solid #ccc; background: #f9f9f9; min-height: 40px; }
+    .danger { background: #ffe5e5; border: 1px solid #d9534f; }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Display & Dialog Practice</h2>
+
+  <!-- 1. DOM Output -->
+  <div>
+    <button onclick="useInnerHTML()">1. innerHTML (Renders HTML)</button>
+    <button onclick="useTextContent()">2. textContent (Safe Plain Text)</button>
+  </div>
+
+  <!-- 2. Console Output -->
+  <div>
+    <button onclick="useConsole()">3. console.log / table / error</button>
+  </div>
+
+  <!-- 3. Browser Dialog Boxes -->
+  <div>
+    <button onclick="useAlert()">4. window.alert()</button>
+    <button onclick="useConfirm()">5. window.confirm()</button>
+    <button onclick="usePrompt()">6. window.prompt()</button>
+  </div>
+
+  <!-- 4. document.write() -->
+  <div>
+    <button class="danger" onclick="useDocWrite()">7. document.write() (Wipes Page!)</button>
+  </div>
+
+  <!-- Target container for DOM updates -->
+  <div id="output-box">Output will appear here...</div>
+
+  <script>
+    const outputBox = document.getElementById("output-box");
+
+    // 1. innerHTML: Parses string as HTML tags
+    function useInnerHTML() {
+      outputBox.innerHTML = "<strong>Success!</strong> Rendered with <em>innerHTML</em>.";
+    }
+
+    // 2. textContent: Treats everything as literal text (prevents XSS)
+    // 2. textContent: Treats everything as literal text (prevents XSS)
+function useTextContent() {
+  const userInput = "<script>alert('hack')<\/script> Hello User!";
+  outputBox.textContent = userInput; // Displays tags literally instead of executing
+}
+
+
+    // 3. console methods: Visible only in DevTools (F12 -> Console)
+    function useConsole() {
+      const user = { id: 101, role: "Frontend Dev" };
+      console.log("Standard log:", user);
+      console.table([user, { id: 102, role: "Backend Dev" }]);
+      console.warn("This is a sample warning");
+      outputBox.textContent = "Check your Browser Console (Press F12)!";
+    }
+
+    // 4. alert(): Displays a message, returns undefined
+    function useAlert() {
+      window.alert("This is a blocking alert box!");
+      outputBox.textContent = "Alert was closed.";
+    }
+
+    // 5. confirm(): Returns true (OK) or false (Cancel)
+    function useConfirm() {
+      const isConfirmed = window.confirm("Do you want to proceed?");
+      if (isConfirmed) {
+        outputBox.textContent = "User clicked OK (true).";
+      } else {
+        outputBox.textContent = "User clicked Cancel (false).";
+      }
+    }
+
+    // 6. prompt(): Returns typed string, "" (empty), or null (Cancel)
+    function usePrompt() {
+      const name = window.prompt("Enter your name:", "Developer");
+      
+      if (name === null) {
+        outputBox.textContent = "Prompt cancelled (returned null).";
+      } else if (name.trim() === "") {
+        outputBox.textContent = "Prompt submitted empty.";
+      } else {
+        outputBox.textContent = `Hello, ${name.trim()}!`;
+      }
+    }
+
+    // 7. document.write(): Overwrites the entire document if called after page load
+    function useDocWrite() {
+      document.write("<h2>Page overwritten by document.write()!</h2><p>Refresh to restore.</p>");
+    }
+  </script>
+</body>
+</html>
