@@ -26,6 +26,28 @@ app.get("/script.js", (request, response) => {
     response.sendFile(path.join(__dirname, "script.js"));
 });
 
+app.get("/users.html", (request, response) => {
+    response.sendFile(path.join(__dirname, "users.html"));
+});
+
+app.get("/users.js", (request, response) => {
+    response.sendFile(path.join(__dirname, "users.js"));
+});
+
+app.get("/users", (request, response) => {
+    const selectSql =
+        "SELECT id, FirstName, LastName, emailId FROM users ORDER BY id DESC";
+
+    db.query(selectSql, (error, users) => {
+        if (error) {
+            console.error("Could not retrieve users:", error);
+            return response.status(500).json({ message: "Could not retrieve users." });
+        }
+
+        response.status(200).json(users);
+    });
+});
+
 app.post("/register", async (request, response) => {
     const { FirstName, LastName, emailId, password } = request.body || {};
     const values = [FirstName, LastName, emailId, password];

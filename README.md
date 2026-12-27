@@ -36,3 +36,10 @@ npm start
 
 Open <http://localhost:3000>. The server must be able to connect to MySQL before
 it starts listening. Registration passwords are stored as salted hashes.
+
+## Retrieve users
+
+Open <http://localhost:3000/users.html> to view registered users. The page sends
+a `GET /users` request, and the API returns an array of user records as JSON.
+Passwords are never included in the response. Use the page's **Refresh list**
+button to request the list again.
