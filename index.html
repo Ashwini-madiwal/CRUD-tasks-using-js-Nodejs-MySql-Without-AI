@@ -1,18 +1,18 @@
 <html>
     <head>
         <title> CRUD-tasks-using-html-js-Nodejs-MySql-without-AI </title>
-        <script src="script.js"></script>
+        <script src="script.js" defer></script>
         
     </head>
     <body>
-        <form method="post" id="RegId" onsubmit="return validateForm()">
-            <input type="text" name="FirstName" id="FirstName" placeholder="First Name"/><br><br>
-            <input type="text" name="LastName" id="LastName" placeholder="Last Name"/><br><br>
-            <input type="email" name="emailID" id="emailId" placeholder="EmailID"/><br><br>
-            <input type="password" name="password" id="password" placeholder="password"/><br><br>
-            <input type="submit" name="submit" /><br><br>
-
+        <form id="RegId">
+            <input type="text" name="FirstName" id="FirstName" placeholder="First Name" maxlength="100" required/><br><br>
+            <input type="text" name="LastName" id="LastName" placeholder="Last Name" maxlength="100" required/><br><br>
+            <input type="email" name="emailId" id="emailId" placeholder="Email address" maxlength="254" required/><br><br>
+            <input type="password" name="password" id="password" placeholder="Password" maxlength="128" required/><br><br>
+            <button type="submit">Register</button>
         </form>
+        <p id="registrationStatus" role="status" aria-live="polite"></p>
             
         </body>
     </html>
