@@ -2,10 +2,10 @@
   "name": "crud-tasks-using-js-nodejs-mysql-without-ai",
   "version": "1.0.0",
   "description": "",
-  "main": "Server.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node Server.js"
+    "test": "node --check server.js && node --check script.js",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
